@@ -1,0 +1,150 @@
+<html dir="rtl" lang="ar"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XRA Diamond - Trust Wallet Factory - 4M</title><style>body{background:#070709;color:#e8dcc6;font-family:system-ui,sans-serif;padding:14px;max-width:720px;margin:auto}h1{color:#f5d76e;font-size:19px;text-align:center}.box{border:1px solid #2a2416;background:#12110e;border-radius:14px;padding:14px;margin:12px 0}button{width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;font-size:15px;margin:6px 0;cursor:pointer}.gold{background:#d4af37;color:#000}.green{background:#00ff88;color:#000}#log{background:#000;border:1px solid #2a2416;border-radius:12px;padding:10px;height:260px;overflow-y:auto;font-family:monospace;font-size:12px;line-height:1.7}#contractBox{display:none;border:2px solid #00ff88;background:#001a0f;border-radius:14px;padding:14px;word-break:break-all}#verifyBox{display:none;border:2px solid #00bfff;background:#00101a;border-radius:14px;padding:14px;word-break:break-all}#txBox{display:none;border:2px solid #d4af37;background:#1a180f;border-radius:14px;padding:14px;word-break:break-all}.ok{color:#00ff88}.err{color:#ff3b3b}.info{color:#f5d76e}code{display:block;background:#000;color:#e8dcc6;padding:12px;border-radius:10px;text-align:left;direction:ltr;font-size:11px;white-space:pre-wrap;word-break:break-all}</style></head><body>
+<h1>XRA DIAMOND 💎 مصنع جاهز - 4,000,000<br><small>مصنع ترست والت فقط - بدون ميتاماسك - بايت كود كامل - غاز 1.5M - Polygon 137</small></h1>
+<div class="box"><b>افتح من متصفح Trust Wallet فقط.</b><br>افتح Trust Wallet - اضغط Browser - الصق رابط المصنع - لا تفتحه من الشات ولا من ميتاماسك.</div>
+<div class="box"><button class="gold" onclick="connect()">1. CONNECT TRUST WALLET</button><div id="wallet">لم يتم الربط</div><div id="info"></div></div>
+<div class="box"><b>2. البايت كود جاهز - 4 مليون</b><br><small id="codeInfo"></small><br><small>الاسم: XRA Diamond | الرمز: XRA | Decimals: 18 | الكمية: 4,000,000</small></div>
+<div class="box"><b>3. النشر</b><br><small>غاز: 1,500,000 | سعر الغاز: Market</small><button class="green" onclick="deploy()">DEPLOY - نشر 4 مليون - 1.5M</button></div>
+<div id="txBox"><b style="color:#f5d76e;">TX HASH</b><div id="txHash"></div><button class="gold" onclick="copyText(document.getElementById('txHash').innerText)">نسخ الهاش</button><br><a href="#" id="txLink" style="color:#f5d76e;" target="_blank">Polygonscan</a></div>
+<div id="contractBox"><b style="color:#00ff88;">✅ CONTRACT ADDRESS</b><div id="contractAddr" style="color:#00ff88;font-size:16px;font-weight:900;margin:8px 0;"></div><button class="green" onclick="copyText(document.getElementById('contractAddr').innerText)">نسخ عنوان العقد</button><button class="gold" onclick="addToken()">إضافة XRA لترست والت - نسخ العنوان + قراءة الرصيد الحقيقي</button><p style="font-size:12px;">افتح ترست والت - Add Custom Token - الصق عنوان العقد - الصورة بتنزل تلقائي</p>
+<div style="border:1px solid #d4af37;border-radius:12px;padding:10px;margin:8px 0;text-align:center;background:#1a180f;">
+<b style="color:#f5d76e;">💎 صورة XRA + الرصيد الحقيقي من البلوك</b><br>
+<img id="logoPreview" src="https://raw.githubusercontent.com/almahdimahdi700-oss/assets/refs/heads/master/blockchains/polygon/assets/0x8fd907ca624a21e86de8e44317e8bca1d3f486e1/logo.png" style="width:90px;height:90px;border-radius:50%;margin:8px 0;border:2px solid #d4af37;" onerror="this.style.display='none'">
+<div id="trustBalance" style="color:#00ff88;font-size:20px;font-weight:900;">0 XRA - قبل النشر</div>
+<div style="font-size:11px;color:#e8dcc6;">بعد النشر من نفس المحفظة بيصير 4,000,000 XRA - الرصيد يجي من البلوك مو من المصنع</div>
+<button class="gold" onclick="addImage()">🖼️ إضافة الصورة لترست والت - نسخ رابط الصورة</button>
+<button class="gold" onclick="checkRealBalance()">🔍 قراءة الرصيد الحقيقي من البلوك</button>
+</div></div>
+<div id="verifyBox"><b style="color:#00bfff;">🔵 كل معلومات التوثيق والصورة</b><p><b>1. كود العقد - للتوثيق:</b></p><code id="verifyCode"></code><button class="gold" onclick="copyText(document.getElementById('verifyCode').innerText)">نسخ كود العقد للتوثيق</button><p><b>2. إعدادات التوثيق:</b></p><code id="verifySettings">Compiler: Solidity 0.8.20
+EVM: paris
+Optimizer: 200
+License: MIT</code><button class="gold" onclick="copyText(document.getElementById('verifySettings').innerText)">نسخ إعدادات التوثيق</button><p><b>3. روابط التوثيق:</b></p><div id="verifyLinks"></div><p><b>4. رابط الصورة - ثابت:</b></p><code id="logoUrl">https://raw.githubusercontent.com/almahdimahdi700-oss/assets/refs/heads/master/blockchains/polygon/assets/0x8fd907ca624a21e86de8e44317e8bca1d3f486e1/logo.png</code><button class="gold" onclick="copyText(document.getElementById('logoUrl').innerText)">نسخ رابط الصورة</button><p><b>5. info.json - للـ Trust Wallet:</b></p><code id="trustJson"></code><button class="gold" onclick="copyText(document.getElementById('trustJson').innerText)">نسخ info.json</button></div>
+<div class="box"><b>الكود الأصلي - 4 مليون - انسخه</b><br><code id="origCode">// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+contract XRADiamond {
+  string public name = "XRA Diamond";
+  string public symbol = "XRA";
+  uint8 public decimals = 18;
+  uint256 public totalSupply = 4000000 * 10 ** 18;
+  address public owner;
+  mapping(address => uint256) public balanceOf;
+  mapping(address => mapping(address => uint256)) public allowance;
+  event Transfer(address indexed from, address indexed to, uint256 value);
+  event Approval(address indexed owner, address indexed spender, uint256 value);
+  constructor() {
+    owner = msg.sender;
+    balanceOf[msg.sender] = totalSupply;
+    emit Transfer(address(0), msg.sender, totalSupply);
+  }
+  function transfer(address to, uint256 value) public returns (bool) {
+    require(balanceOf[msg.sender] >= value, "Not enough");
+    balanceOf[msg.sender] -= value;
+    balanceOf[to] += value;
+    emit Transfer(msg.sender, to, value);
+    return true;
+  }
+  function approve(address spender, uint256 value) public returns (bool) {
+    allowance[msg.sender][spender] = value;
+    emit Approval(msg.sender, spender, value);
+    return true;
+  }
+  function transferFrom(address from, address to, uint256 value) public returns (bool) {
+    require(balanceOf[from] >= value, "Not enough");
+    require(allowance[from][msg.sender] >= value, "Not allowed");
+    balanceOf[from] -= value;
+    balanceOf[to] += value;
+    allowance[from][msg.sender] -= value;
+    emit Transfer(from, to, value);
+    return true;
+  }
+}</code><button class="gold" onclick="copyText(document.getElementById('origCode').innerText)">نسخ الكود الأصلي</button></div>
+<div class="box"><b>نقل المسبح للتوكن الجديد</b><br><small>1 - اسحب السيولة من المسبح القديم Remove Liquidity<br>2 - سوي Add Liquidity في المسبح الجديد: 9 XRA + 9 USDT<br>3 - استخدم Add Liquidity فقط - مو New Position</small></div>
+<div class="box"><b>سجل DEBUG</b><div id="log"></div></div>
+<script>
+var BYTECODE = "0x" +
+"6a034f086f3b33b68400000060005533600052600160205260406000206a034f086f3b33b68400000090556102e760396000396102e76000f360003560e01c806306fdde031461008457806395d89b41146100b8578063313ce567146100795780631816" +
+"0ddd1461006d57806370a08231146100ec578063dd62ed3e14610106578063a9059cbb1461012f578063095ea7b3146101ba57806323b872dd1461021757600080fd5b60005460005260206000f35b601260005260206000f35b6020600052600b602052" +
+"7f585241204469616d6f6e640000000000000000000000000000000000000000000060405260606000f35b602060005260036020527f585241000000000000000000000000000000000000000000000000000000000060405260606000f35b6004356000" +
+"52600160205260406000205460005260206000f35b600435600052600260205260406000208060205260243560005260406000205460005260206000f35b33600052600160205260406000206080526004356000526001602052604060002060a0526080" +
+"51546024358181111561016757600080fd5b5050608051805460243503905560a0518054602435019055602435600052600435337fddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef60206000a3600160005260206000f3" +
+"5b33600052600260205260406000208060205260043560005260406000206024359055602435600052600435337f8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b92560206000a3600160005260206000f35b600435600052" +
+"600260205260406000208060205233600052604060002060c05260c051546044358181111561024b57600080fd5b505060c0518054604435039055600435600052600160205260406000206080526024356000526001602052604060002060a052608051" +
+"546044358181111561029257600080fd5b5050608051805460443503905560a05180546044350190556044356000526024356004357fddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef60206000a3600160005260206000" +
+"f3";
+var account = null;
+var contractAddress = null;
+var txHash = null;
+var LOGO_URL = "https://raw.githubusercontent.com/almahdimahdi700-oss/assets/refs/heads/master/blockchains/polygon/assets/0x8fd907ca624a21e86de8e44317e8bca1d3f486e1/logo.png";
+function log(m, c) { if (!c) { c = 'info'; } var d = document.createElement('div'); d.className = c; d.textContent = new Date().toLocaleTimeString() + ' > ' + m; var l = document.getElementById('log'); l.appendChild(d); l.scrollTop = l.scrollHeight; }
+document.getElementById('codeInfo').innerText = 'الطول: ' + BYTECODE.length + ' حرف | يبدأ: ' + BYTECODE.slice(0,30) + '...';
+log('مصنع ترست والت فتح - window.ethereum = ' + (typeof window.ethereum) + ' - طول البايت كود = ' + BYTECODE.length, 'info');
+if (typeof window.ethereum === 'undefined') { log('window.ethereum غير موجود - افتح من متصفح Trust Wallet - Browser', 'err'); } else { log('window.ethereum موجود - isMetaMask = ' + window.ethereum.isMetaMask, 'ok'); }
+async function connect() {
+  log('ضغطت CONNECT...');
+  if (!window.ethereum) { log('ما فيه ethereum - افتح من متصفح Trust Wallet', 'err'); return; }
+  try { var acc = await window.ethereum.request({method: 'eth_requestAccounts'}); account = acc[0]; document.getElementById('wallet').innerHTML = 'متصل: ' + account; log('CONNECTED: ' + account, 'ok'); } catch (e) { log('CONNECT ERROR: ' + (e.message || e), 'err'); return; }
+  try { await window.ethereum.request({method: 'wallet_switchEthereumChain', params: [{chainId: '0x89'}]}); log('CHAIN 137 OK', 'ok'); } catch (e) { log('CHAIN SWITCH: ' + (e.message || e) + ' code ' + (e.code || ''), 'err'); if (e.code === 4902) { try { await window.ethereum.request({method: 'wallet_addEthereumChain', params: [{chainId: '0x89', chainName: 'Polygon Mainnet', rpcUrls: ['https://polygon-rpc.com'], nativeCurrency: {name: 'POL', symbol: 'POL', decimals: 18}, blockExplorerUrls: ['https://polygonscan.com']}] }); log('CHAIN ADDED 137', 'ok'); } catch (e2) { log('ADD CHAIN ERROR: ' + (e2.message || e2), 'err'); } } }
+  try { var balHex = await window.ethereum.request({method: 'eth_getBalance', params: [account, 'latest']}); var bal = parseInt(balHex, 16) / 1e18; var latest = await window.ethereum.request({method: 'eth_getTransactionCount', params: [account, 'latest']}); var pending = await window.ethereum.request({method: 'eth_getTransactionCount', params: [account, 'pending']}); document.getElementById('info').innerHTML = 'رصيد: ' + bal.toFixed(5) + ' POL<br>نونس latest=' + parseInt(latest,16) + ' pending=' + parseInt(pending,16) + ' NEXT=' + parseInt(pending,16); log('BALANCE ' + bal.toFixed(5) + ' POL', 'info'); log('NONCE latest=' + parseInt(latest,16) + ' pending=' + parseInt(pending,16), 'info'); } catch (e) { log('BALANCE ERROR: ' + (e.message || e), 'err'); }
+}
+function copyText(t) { navigator.clipboard.writeText(t).then(function(){ log('COPIED', 'ok'); }); }
+async function deploy() {
+  if (!account) { log('اربط المحفظة أولا', 'err'); return; }
+  if (!BYTECODE.startsWith('0x') || BYTECODE.length < 100 || BYTECODE.indexOf('STRIPPED')!==-1) { log('بايت كود غلط - الطول: '+BYTECODE.length, 'err'); return; }
+  try {
+    var pending = await window.ethereum.request({method: 'eth_getTransactionCount', params: [account, 'pending']});
+    var nonce = parseInt(pending, 16);
+    log('DEPLOY GAS 1500000 gasPrice Market nonce=' + nonce + ' type 0x0 - طول البايت كود: '+BYTECODE.length);
+    log('الآن بيفتح ترست والت - اختر Aggressive ثم Confirm');
+    txHash = await window.ethereum.request({method: 'eth_sendTransaction', params: [{from: account, gas: '0x16E360', nonce: '0x' + nonce.toString(16), type: '0x0', data: BYTECODE}]});
+    log('TX SENT: ' + txHash, 'ok');
+    document.getElementById('txBox').style.display = 'block';
+    document.getElementById('txHash').innerText = txHash;
+    document.getElementById('txLink').href = 'https://polygonscan.com/tx/' + txHash;
+    var tries = 0;
+    var timer = setInterval(async function() {
+      tries = tries + 1;
+      log('POLL ' + tries + '/300');
+      try {
+        var r = await window.ethereum.request({method: 'eth_getTransactionReceipt', params: [txHash]});
+        if (r) { clearInterval(timer); if (r.contractAddress) { contractAddress = r.contractAddress; log('CONTRACT: ' + contractAddress, 'ok'); log('GAS USED: ' + parseInt(r.gasUsed, 16), 'ok'); document.getElementById('contractBox').style.display = 'block'; document.getElementById('contractAddr').innerText = contractAddress; showVerify(); } else { log('RECEIPT بدون عنوان', 'err'); } }
+        if (tries >= 300) { clearInterval(timer); log('لسه ينتظر - خليك في الصفحة، بيطلع العقد', 'info'); }
+      } catch (e) { log('POLL ERROR: ' + e.message, 'err'); }
+    }, 500);
+  } catch (e) { if (e.code === 4001) { log('انت ضغطت Cancel', 'err'); } else { log('DEPLOY ERROR: ' + (e.message || e) + ' code ' + (e.code || ''), 'err'); } }
+}
+function showVerify(){
+  document.getElementById('verifyBox').style.display = 'block';
+  document.getElementById('verifyCode').innerText = document.getElementById('origCode').innerText;
+  document.getElementById('verifyLinks').innerHTML = 'Polygonscan: <a href="https://polygonscan.com/token/'+contractAddress+'" target="_blank" style="color:#00bfff;">polygonscan.com/token/'+contractAddress+'</a><br>Sourcify: <a href="https://sourcify.dev/verify" target="_blank" style="color:#00bfff;">sourcify.dev/verify - Polygon 137</a><br>Polygonscan Verify: <a href="https://polygonscan.com/address/'+contractAddress+'#code" target="_blank" style="color:#00bfff;">Verify and Publish</a><br>Logo: '+LOGO_URL;
+  var trustJson = '{\n  "name": "XRA Diamond",\n  "symbol": "XRA",\n  "type": "token",\n  "decimals": 18,\n  "description": "XRA Diamond (XRA) is a cross-border token by Abdullah Al-Mahdi on Polygon. Total Supply: 4,000,000 XRA. Price: 1 XRA = 1 USDT.",\n  "website": "https://rgalmahdi.blogspot.com",\n  "explorer": "https://polygonscan.com/token/'+contractAddress+'",\n  "status": "active",\n  "id": "'+contractAddress+'",\n  "links": [\n    {"name": "github", "url": "https://github.com/almahdimahdi700-oss/XRA-Core"},\n    {"name": "telegram", "url": "https://t.me/rqalmahdi"},\n    {"name": "source_code", "url": "https://repo.sourcify.dev/contracts/full_match/137/'+contractAddress+'/" }\n  ],\n  "tags": ["defi"]\n}';
+  document.getElementById('trustJson').innerText = trustJson;
+  log('كل معلومات التوثيق جاهزة','ok');
+}
+function addImage() {
+  try { navigator.clipboard.writeText(LOGO_URL); } catch(e) {}
+  log('تم نسخ رابط الصورة - ترست والت بيسحبها تلقائي من GitHub', 'ok');
+  document.getElementById('logoPreview').style.display = 'inline';
+  alert('تم نسخ رابط الصورة!\n\nترست والت بيسحب الصورة تلقائي لما تضيف التوكن - لان الصورة موجودة في GitHub بنفس عنوان العقد.\nلو ما ظهرت مباشرة: انتظر 5 دقايق واعمل Refresh.');
+}
+async function checkRealBalance() {
+  if (!contractAddress || !account) { log('انشر العقد واربط المحفظة أولا', 'err'); return; }
+  try {
+    var pad = account.slice(2).padStart(64, '0');
+    var balHex = await window.ethereum.request({method: 'eth_call', params: [{to: contractAddress, data: '0x70a08231' + pad}, 'latest']});
+    var realBal = (BigInt(balHex) / BigInt(10**18)).toString();
+    document.getElementById('trustBalance').innerText = realBal + ' XRA - الرصيد الحقيقي من البلوك';
+    log('الرصيد الحقيقي من البلوك: ' + realBal + ' XRA', 'ok');
+    if (realBal === '0') { log('الرصيد 0 يعني: اما لسى ما نشرت، او نشرت من محفظة ثانية، او اضفت عقد قديم - انشر من نفس المحفظة اللي تبي الرصيد فيها', 'err'); }
+    return realBal;
+  } catch(e) { log('قراءة الرصيد فشلت: ' + (e.message||e), 'err'); }
+}
+async function addToken() {
+  if (!contractAddress) { log('انشر العقد أولا', 'err'); return; }
+  try { await navigator.clipboard.writeText(contractAddress); log('تم نسخ عنوان العقد - الصقه في ترست والت', 'ok'); } catch(e) {}
+  var realBal = await checkRealBalance();
+  document.getElementById('info').innerHTML = 'الرصيد الحقيقي: ' + (realBal||'؟') + ' XRA - من البلوك<br><small>Trust Wallet - Add Custom Token - Network: Polygon - Address: '+contractAddress+' - Symbol: XRA - Decimals: 18</small>';
+  log('Trust Wallet: Add Custom Token - Polygon - '+contractAddress+' - XRA - 18', 'info');
+  log('الصورة بتنزل تلقائي من GitHub - '+LOGO_URL, 'info');
+  alert('تم نسخ عنوان العقد!\n\nالرصيد الحقيقي من البلوك: ' + (realBal||'؟') + ' XRA\n\nافتح Trust Wallet:\n1. Add Custom Token\n2. Network: Polygon\n3. Address: '+contractAddress+'\n4. Symbol: XRA\n5. Decimals: 18');
+}
+log('مصنع ترست والت جاهز - 4 مليون - 0 أخطاء', 'info');
+</script></body></html>
