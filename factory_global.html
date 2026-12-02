@@ -1,249 +1,67 @@
-<html dir="rtl" lang="ar"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XRA DIAMOND - مصنع عالمي - AdvancedMemecoin - الملكية لعبدالله فقط</title>
-<style>body{background:#070709;color:#e8dcc6;font-family:system-ui,sans-serif;padding:14px;max-width:760px;margin:auto}h1{color:#f5d76e;font-size:19px;text-align:center}.box{border:1px solid #2a2416;background:#12110e;border-radius:14px;padding:14px;margin:12px 0}button{width:100%;padding:14px;border-radius:12px;border:0;font-weight:900;font-size:15px;margin:6px 0;cursor:pointer}.gold{background:#d4af37;color:#000}.green{background:#00ff88;color:#000}.blue{background:#00bfff;color:#000}#log{background:#000;border:1px solid #2a2416;border-radius:12px;padding:10px;height:300px;overflow-y:auto;font-family:monospace;font-size:12px;line-height:1.7}#contractBox{display:none;border:2px solid #00ff88;background:#001a0f;border-radius:14px;padding:14px;word-break:break-all}#verifyBox{display:none;border:2px solid #00bfff;background:#00101a;border-radius:14px;padding:14px;word-break:break-all}.ok{color:#00ff88}.err{color:#ff3b3b}.info{color:#f5d76e}code{display:block;background:#000;color:#e8dcc6;padding:12px;border-radius:10px;text-align:left;direction:ltr;font-size:11px;white-space:pre-wrap;word-break:break-all}input{width:100%;padding:11px;border-radius:10px;border:1px solid #2a2416;background:#000;color:#fff;margin:5px 0}</style></head><body>
-<h1>XRA DIAMOND 💎 مصنع عالمي حقيقي<br><small>AdvancedMemecoin حرفيا - الملكية لعبدالله فقط - توثيق تلقائي</small></h1>
-<div class="box"><b>🔒 الملكية مقفلة:</b> transferOwnership و renounceOwnership مطفية في الكود نفسه - لو أحد حاول ينقل الملكية بترجع <code>revert Ownership locked to Abdullah</code> - ما أحد يمتلك XRA غير عبدالله.<br><br><b>⚙️ إعداداتك النظيفة (بدون ما تدفع 997 POL):</b><br>Name: XRA Diamond | Symbol: XRA | Supply: 4,000,000 | Decimals: 18<br>Buy Tax: 0% | Sell Tax: 0% | MaxTx: 100% | MaxWallet: 100% | Burn: ON | Mint: OFF | Trading: مقفول لين تسوي enableTrading بنفسك<br><br><b>✅ التوثيق التلقائي:</b> المصنع يوثق العقد في Polygonscan تلقائي إذا حطيت مفتاح Polygonscan API - وإذا ما عندك مفتاح، بيجهز لك كل شي بنقرة واحدة بدون خطأ أحمر.<br><b>🖼️ الصورة:</b> Polygonscan ما يسمح بتوثيق الصورة بالـ API - الصورة تتوثق من صفحة Update Token Info - المصنع يجهز لك الرابط والـ info.json جاهز، وبيعطيك زر يفتح الصفحة معبأة.</div>
-<div class="box"><b>مفتاح Polygonscan API (للتوثيق التلقائي) - مجاني:</b><br><small>جيبه من polygonscan.com/myapikey - إذا ما عندك، اتركه فاضي، المصنع بيجهز لك التوثيق اليدوي بنقرة</small><input id="apiKey" placeholder="Polygonscan API Key - اختياري للتوثيق التلقائي"><button class="gold" onclick="connect()">1. CONNECT WALLET</button><div id="wallet">لم يتم الربط</div><div id="info"></div></div>
-<div class="box"><button class="blue" onclick="compileOnly()">2. COMPILE - تجميع الكود حرفيا</button><div id="compileInfo" style="font-size:12px;margin-top:6px"></div></div>
-<div class="box"><button class="green" onclick="deploy()">3. DEPLOY - نشر 4,000,000 XRA - AdvancedMemecoin</button></div>
-<div id="txBox" style="display:none" class="box"><b style="color:#f5d76e;">TX HASH</b><div id="txHash"></div><br><a href="#" id="txLink" target="_blank" style="color:#f5d76e;">فتح في Polygonscan</a></div>
-<div id="contractBox"><b style="color:#00ff88;">✅ CONTRACT ADDRESS</b><div id="contractAddr" style="color:#00ff88;font-size:16px;font-weight:900;margin:8px 0;"></div><button class="green" onclick="copyText(document.getElementById('contractAddr').innerText)">نسخ عنوان العقد</button><button class="gold" onclick="addToken()">إضافة XRA - 4,000,000 + الصورة</button><div id="verifyStatus" style="margin-top:10px;font-weight:900"></div><button class="blue" onclick="autoVerify()">🔵 وثق العقد الآن تلقائي في Polygonscan</button><button class="gold" onclick="openTokenInfo()">🖼️ وثق الصورة - افتح Update Token Info</button></div>
-<div id="verifyBox"><b style="color:#00bfff;">🔵 كل معلومات التوثيق والصورة</b><p><b>كود التوثيق - حرفيا:</b></p><code id="verifyCode"></code><button class="gold" onclick="copyText(document.getElementById('verifyCode').innerText)">نسخ كود التوثيق</button><p><b>إعدادات التوثيق - لا تغيرها وإلا يطلع خطأ أحمر:</b></p><code id="verifySettings">Compiler: Solidity 0.8.30
-EVM: paris
-Optimizer: Enabled - Runs 200
-License: MIT
-Contract: AdvancedMemecoin
-Constructor: DeployParams - لا تكتبها يدوي، المصنع يرسلها تلقائي للتوثيق</code><button class="gold" onclick="copyText(document.getElementById('verifySettings').innerText)">نسخ إعدادات التوثيق</button><p><b>روابط:</b></p><div id="verifyLinks"></div><p><b>رابط الصورة:</b></p><code id="logoUrl">https://raw.githubusercontent.com/almahdimahdi700-oss/assets/refs/heads/master/blockchains/polygon/assets/0x8fd907ca624a21e86de8e44317e8bca1d3f486e1/logo.png</code><button class="gold" onclick="copyText(document.getElementById('logoUrl').innerText)">نسخ رابط الصورة</button><p><b>info.json:</b></p><code id="trustJson"></code><button class="gold" onclick="copyText(document.getElementById('trustJson').innerText)">نسخ info.json</button></div>
-<div class="box"><b>الكود الأصلي - AdvancedMemecoin - الملكية مقفلة</b><br><code id="origCode"></code></div>
-<div class="box"><b>سجل DEBUG</b><div id="log"></div></div>
-<script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"><\/script><script>if(!window.ethers){var s2=document.createElement("script");s2.src="https://unpkg.com/ethers@5.7.2/dist/ethers.umd.min.js";document.head.appendChild(s2);}</script>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مصنع XRA - بدون تجميع</title>
+<script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+<style>
+body{font-family:system-ui;background:#0b0f14;color:#fff;padding:16px}
+button{width:100%;padding:16px;margin:8px 0;font-size:18px;font-weight:700;border:0;border-radius:12px}
+#connect{background:#f6851b;color:#fff}
+#deploy{background:#22c55e;color:#fff}
+#deploy:disabled{background:#444;color:#aaa}
+#log{background:#111;padding:12px;border-radius:12px;white-space:pre-wrap;font-size:13px;min-height:180px;direction:ltr;text-align:left}
+input{width:100%;padding:12px;border-radius:10px;border:0;margin:6px 0}
+</style>
+</head>
+<body>
+<h2>💎 مصنع XRA - بدون تجميع</h2>
+<p>نسخة Clone من عقدك الأصلي - الملكية لعبدالله فقط</p>
+<button id="connect">CONNECT</button>
+<button id="deploy" disabled>DEPLOY - نشر مباشرة</button>
+<input id="copyAddr" readonly placeholder="عنوان العقد الجديد">
+<button onclick="copyAddr()">📋 نسخ عنوان العقد</button>
+<div id="log">جاهز - اضغط CONNECT ثم DEPLOY</div>
 <script>
-var account=null, contractAddress=null, txHash=null, compiled=null, deployArgs=null;
-var LOGO_URL="https://raw.githubusercontent.com/almahdimahdi700-oss/assets/refs/heads/master/blockchains/polygon/assets/0x8fd907ca624a21e86de8e44317e8bca1d3f486e1/logo.png";
-var SOURCE = `// SPDX-License-Identifier: MIT
-pragma solidity 0.8.30;
-abstract contract Context { function _msgSender() internal view virtual returns (address) { return msg.sender; } }
-abstract contract Ownable is Context {
-    address private _owner;
-    error OwnableUnauthorizedAccount(address account);
-    error OwnableInvalidOwner(address owner);
-    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);
-    constructor(address initialOwner) { if (initialOwner == address(0)) revert OwnableInvalidOwner(address(0)); _transferOwnership(initialOwner); }
-    modifier onlyOwner() { _checkOwner(); _; }
-    function owner() public view virtual returns (address) { return _owner; }
-    function _checkOwner() internal view virtual { if (_msgSender() != _owner) revert OwnableUnauthorizedAccount(_msgSender()); }
-    // LOCKED: نقل الملكية مطفي نهائيا - ما أحد يمتلك XRA غير عبدالله
-    function renounceOwnership() public virtual onlyOwner { revert("Ownership locked to Abdullah - renounce disabled"); }
-    function transferOwnership(address newOwner) public virtual onlyOwner { revert("Ownership locked to Abdullah - transfer disabled"); }
-    function _transferOwnership(address newOwner) internal virtual { address old = _owner; _owner = newOwner; emit OwnershipTransferred(old, newOwner); }
-}
-interface IERC20 { event Transfer(address indexed from, address indexed to, uint256 value); event Approval(address indexed owner, address indexed spender, uint256 value); function totalSupply() external view returns (uint256); function balanceOf(address account) external view returns (uint256); function transfer(address to, uint256 amount) external returns (bool); function allowance(address owner, address spender) external view returns (uint256); function approve(address spender, uint256 amount) external returns (bool); function transferFrom(address from, address to, uint256 amount) external returns (bool); }
-interface IERC20Metadata is IERC20 { function name() external view returns (string memory); function symbol() external view returns (string memory); function decimals() external view returns (uint8); }
-interface IUniswapV2Factory { function createPair(address tokenA, address tokenB) external returns (address pair); }
-interface IUniswapV2Router02 { function factory() external pure returns (address); function WETH() external pure returns (address); function addLiquidityETH(address token, uint amountTokenDesired, uint amountTokenMin, uint amountETHMin, address to, uint deadline) external payable returns (uint amountToken, uint amountETH, uint liquidity); function swapExactTokensForETHSupportingFeeOnTransferTokens(uint amountIn, uint amountOutMin, address[] calldata path, address to, uint deadline) external; function swapExactETHForTokensSupportingFeeOnTransferTokens(uint amountOutMin, address[] calldata path, address to, uint deadline) external payable; }
-abstract contract ERC20 is Context, IERC20, IERC20Metadata {
-    mapping(address => uint256) private _balances; mapping(address => mapping(address => uint256)) private _allowances; uint256 private _totalSupply; string private _name; string private _symbol; uint8 private _decimals;
-    constructor(string memory name_, string memory symbol_, uint8 decimals_) { _name = name_; _symbol = symbol_; _decimals = decimals_; }
-    function name() public view virtual override returns (string memory) { return _name; }
-    function symbol() public view virtual override returns (string memory) { return _symbol; }
-    function decimals() public view virtual override returns (uint8) { return _decimals; }
-    function totalSupply() public view virtual override returns (uint256) { return _totalSupply; }
-    function balanceOf(address a) public view virtual override returns (uint256) { return _balances[a]; }
-    function transfer(address to, uint256 amount) public virtual override returns (bool) { _transfer(_msgSender(), to, amount); return true; }
-    function allowance(address o, address s) public view virtual override returns (uint256) { return _allowances[o][s]; }
-    function approve(address s, uint256 amount) public virtual override returns (bool) { _approve(_msgSender(), s, amount); return true; }
-    function transferFrom(address from, address to, uint256 amount) public virtual override returns (bool) { _spendAllowance(from, _msgSender(), amount); _transfer(from, to, amount); return true; }
-    function _transfer(address from, address to, uint256 amount) internal virtual { require(from != address(0) && to != address(0), "ERC20: zero addr"); uint256 b = _balances[from]; require(b >= amount, "ERC20: exceeds balance"); unchecked { _balances[from] = b - amount; } _balances[to] += amount; emit Transfer(from, to, amount); }
-    function _mint(address a, uint256 amount) internal virtual { require(a != address(0), "ERC20: mint to zero"); _totalSupply += amount; _balances[a] += amount; emit Transfer(address(0), a, amount); }
-    function _burn(address a, uint256 amount) internal virtual { require(a != address(0), "ERC20: burn from zero"); uint256 b = _balances[a]; require(b >= amount, "ERC20: burn exceeds balance"); unchecked { _balances[a] = b - amount; } _totalSupply -= amount; emit Transfer(a, address(0), amount); }
-    function _approve(address o, address s, uint256 amount) internal virtual { require(o != address(0) && s != address(0), "ERC20: zero addr"); _allowances[o][s] = amount; emit Approval(o, s, amount); }
-    function _spendAllowance(address o, address s, uint256 amount) internal virtual { uint256 c = allowance(o, s); if (c != type(uint256).max) { require(c >= amount, "ERC20: insufficient allowance"); unchecked { _approve(o, s, c - amount); } } }
-}
-contract AdvancedMemecoin is ERC20, Ownable {
-    struct TaxConfig { uint16 marketing; uint16 liquidity; uint16 reflection; uint16 buyback; uint16 burn; }
-    TaxConfig public buyTax; TaxConfig public sellTax;
-    function buyTaxBps() public view returns (uint256) { return uint256(buyTax.marketing) + buyTax.liquidity + buyTax.reflection + buyTax.buyback + buyTax.burn; }
-    function sellTaxBps() public view returns (uint256) { return uint256(sellTax.marketing) + sellTax.liquidity + sellTax.reflection + sellTax.buyback + sellTax.burn; }
-    address public marketingWallet; IUniswapV2Router02 public dexRouter; address public dexPair;
-    uint256 public immutable deploymentSalt;
-    uint256 public maxTransactionAmount; uint256 public maxWalletAmount;
-    uint256 private _reflectionPerToken; uint256 private _reflectionExcludedBalance;
-    mapping(address => uint256) private _reflectionDebt; mapping(address => uint256) private _reflectionCredited; uint256 private constant MAGNITUDE = 1e36;
-    mapping(address => bool) public isExcludedFromFees; mapping(address => bool) public isExcludedFromLimits; mapping(address => bool) public isExcludedFromReflection; mapping(address => bool) public automatedMarketMakerPairs;
-    uint256 public swapTokensAtAmount; bool public swapEnabled = true;
-    uint256 public tokensForMarketing; uint256 public tokensForLiquidity; uint256 public tokensForBuyback;
-    uint256 public totalBurned; bool public burnEnabled; uint256 public maxSupply; uint256 public totalMinted; bool public mintEnabled;
-    uint256 public pendingMarketingETH; bool public tradingEnabled; bool private _inSwap;
-    uint256 public constant TIMELOCK_DELAY = 48 hours; uint256 public rescueETHEta; mapping(address => uint256) public rescueTokenEta;
-    struct PendingTax { uint16 buyMarketing; uint16 buyLiquidity; uint16 buyReflection; uint16 buyBuyback; uint16 buyBurn; uint16 sellMarketing; uint16 sellLiquidity; uint16 sellReflection; uint16 sellBuyback; uint16 sellBurn; uint256 eta; }
-    PendingTax public pendingTaxChange;
-    uint256 private constant BPS = 10_000; uint256 private constant MAX_TAX_BPS = 2_000; address private constant DEAD = 0x000000000000000000000000000000000000dEaD;
-    event TaxesUpdated(uint256 buyTax, uint256 sellTax); event TaxIncreaseQueued(uint256 buyBps, uint256 sellBps, uint256 eta); event TaxChangeCancelled(); event MarketingWalletUpdated(address indexed newWallet); event MarketingETHClaimed(address indexed wallet, uint256 amount); event ExcludedFromFees(address indexed account, bool excluded); event ExcludedFromLimits(address indexed account, bool excluded); event AMMPairUpdated(address indexed pair, bool value); event TradingEnabled(); event LimitsUpdated(uint256 maxTx, uint256 maxWallet); event SwapAndLiquify(uint256 tokensSwapped, uint256 ethReceived, uint256 tokensIntoLP); event BuybackExecuted(uint256 ethSpent, uint256 tokensBurned); event ReflectionDistributed(uint256 amount); event ReflectionClaimed(address indexed account, uint256 amount); event TokensBurned(address indexed from, uint256 amount); event TokensMinted(address indexed to, uint256 amount); event MaxSupplyUpdated(uint256 newMaxSupply); event RescueETHQueued(uint256 eta); event RescueETHCancelled(); event RescueTokenQueued(address indexed token, uint256 eta); event RescueTokenCancelled(address indexed token);
-    modifier lockSwap() { _inSwap = true; _; _inSwap = false; }
-    struct DeployParams { uint256 totalSupply; uint8 decimals; address marketingWallet; uint256 buyTaxBps; uint256 sellTaxBps; uint256 maxTxPercent; uint256 maxWalletPercent; address owner; uint256 deploymentSalt; bool burnEnabled; bool mintEnabled; uint256 maxSupply; }
-    constructor(string memory name_, string memory symbol_, DeployParams memory p) ERC20(name_, symbol_, p.decimals) Ownable(p.owner) {
-        require(p.buyTaxBps <= MAX_TAX_BPS, "Buy tax too high"); require(p.sellTaxBps <= MAX_TAX_BPS, "Sell tax too high"); require(p.maxTxPercent > 0 && p.maxTxPercent <= BPS, "Bad maxTx"); require(p.maxWalletPercent > 0 && p.maxWalletPercent <= BPS, "Bad maxWallet");
-        deploymentSalt = p.deploymentSalt; marketingWallet = (p.marketingWallet != address(0)) ? p.marketingWallet : p.owner;
-        _splitTax(p.buyTaxBps, true); _splitTax(p.sellTaxBps, false);
-        maxTransactionAmount = (p.totalSupply * p.maxTxPercent) / BPS; maxWalletAmount = (p.totalSupply * p.maxWalletPercent) / BPS; swapTokensAtAmount = p.totalSupply / 1000;
-        burnEnabled = p.burnEnabled; mintEnabled = p.mintEnabled;
-        if (p.mintEnabled && p.maxSupply > p.totalSupply) { maxSupply = p.maxSupply; } else { maxSupply = p.totalSupply; }
-        totalMinted = p.totalSupply; _excludeAll(p.owner); _excludeAll(address(this)); _excludeAll(marketingWallet); _excludeAll(DEAD);
-        isExcludedFromReflection[address(this)] = true; isExcludedFromReflection[DEAD] = true; _mint(p.owner, p.totalSupply);
-    }
-    function initializeRouter(address router_) external onlyOwner { require(address(dexRouter) == address(0), "Already initialized"); require(router_ != address(0), "Zero router"); dexRouter = IUniswapV2Router02(router_); dexPair = IUniswapV2Factory(dexRouter.factory()).createPair(address(this), dexRouter.WETH()); automatedMarketMakerPairs[dexPair] = true; isExcludedFromLimits[dexPair] = true; isExcludedFromReflection[dexPair] = true; _approve(address(this), address(dexRouter), type(uint256).max); emit AMMPairUpdated(dexPair, true); }
-    function enableTrading() external onlyOwner { tradingEnabled = true; emit TradingEnabled(); }
-    function setTaxes(uint256 _buyTax, uint256 _sellTax) external onlyOwner { require(_buyTax <= MAX_TAX_BPS, "Buy tax too high"); require(_sellTax <= MAX_TAX_BPS, "Sell tax too high"); if (_buyTax <= buyTaxBps() && _sellTax <= sellTaxBps()) { _splitTax(_buyTax, true); _splitTax(_sellTax, false); emit TaxesUpdated(_buyTax, _sellTax); } else { (uint16 bM, uint16 bL, uint16 bR, uint16 bB, uint16 bBn) = _calcSplit(_buyTax); (uint16 sM, uint16 sL, uint16 sR, uint16 sB, uint16 sBn) = _calcSplit(_sellTax); uint256 eta = block.timestamp + TIMELOCK_DELAY; pendingTaxChange = PendingTax(bM, bL, bR, bB, bBn, sM, sL, sR, sB, sBn, eta); emit TaxIncreaseQueued(_buyTax, _sellTax, eta); } }
-    function setDetailedTaxes(uint16 buyMarketing, uint16 buyLiquidity, uint16 buyReflection, uint16 buyBuyback, uint16 buyBurn, uint16 sellMarketing, uint16 sellLiquidity, uint16 sellReflection, uint16 sellBuyback, uint16 sellBurn) external onlyOwner { uint256 totalBuy = uint256(buyMarketing) + buyLiquidity + buyReflection + buyBuyback + buyBurn; uint256 totalSell = uint256(sellMarketing) + sellLiquidity + sellReflection + sellBuyback + sellBurn; require(totalBuy <= MAX_TAX_BPS, "Buy tax too high"); require(totalSell <= MAX_TAX_BPS, "Sell tax too high"); if (totalBuy <= buyTaxBps() && totalSell <= sellTaxBps()) { buyTax = TaxConfig(buyMarketing, buyLiquidity, buyReflection, buyBuyback, buyBurn); sellTax = TaxConfig(sellMarketing, sellLiquidity, sellReflection, sellBuyback, sellBurn); emit TaxesUpdated(totalBuy, totalSell); } else { uint256 eta = block.timestamp + TIMELOCK_DELAY; pendingTaxChange = PendingTax(buyMarketing, buyLiquidity, buyReflection, buyBuyback, buyBurn, sellMarketing, sellLiquidity, sellReflection, sellBuyback, sellBurn, eta); emit TaxIncreaseQueued(totalBuy, totalSell, eta); } }
-    function executePendingTaxChange() external onlyOwner { require(pendingTaxChange.eta != 0, "No pending tax change"); require(block.timestamp >= pendingTaxChange.eta, "Timelock not expired"); PendingTax memory p = pendingTaxChange; delete pendingTaxChange; buyTax = TaxConfig(p.buyMarketing, p.buyLiquidity, p.buyReflection, p.buyBuyback, p.buyBurn); sellTax = TaxConfig(p.sellMarketing, p.sellLiquidity, p.sellReflection, p.sellBuyback, p.sellBurn); uint256 totalBuy = uint256(p.buyMarketing) + p.buyLiquidity + p.buyReflection + p.buyBuyback + p.buyBurn; uint256 totalSell = uint256(p.sellMarketing) + p.sellLiquidity + p.sellReflection + p.sellBuyback + p.sellBurn; emit TaxesUpdated(totalBuy, totalSell); }
-    function cancelPendingTaxChange() external onlyOwner { delete pendingTaxChange; emit TaxChangeCancelled(); }
-    function setMarketingWallet(address _wallet) external onlyOwner { require(_wallet != address(0), "Zero address"); isExcludedFromFees[marketingWallet] = false; isExcludedFromLimits[marketingWallet] = false; marketingWallet = _wallet; _excludeAll(_wallet); emit MarketingWalletUpdated(_wallet); }
-    function claimMarketingETH() external { require(msg.sender == marketingWallet, "Not marketing wallet"); uint256 amount = pendingMarketingETH; require(amount > 0, "Nothing to claim"); pendingMarketingETH = 0; (bool ok, ) = payable(marketingWallet).call{value: amount}(""); require(ok, "ETH transfer failed"); emit MarketingETHClaimed(marketingWallet, amount); }
-    function setAutomatedMarketMakerPair(address pair, bool value) external onlyOwner { require(value != automatedMarketMakerPairs[pair], "Already set"); automatedMarketMakerPairs[pair] = value; isExcludedFromLimits[pair] = value; if (value) { isExcludedFromReflection[pair] = true; _reflectionExcludedBalance += balanceOf(pair); } else { isExcludedFromReflection[pair] = false; uint256 pairBal = balanceOf(pair); if (_reflectionExcludedBalance >= pairBal) { _reflectionExcludedBalance -= pairBal; } else { _reflectionExcludedBalance = 0; } } emit AMMPairUpdated(pair, value); }
-    function excludeFromFees(address account, bool excluded) external onlyOwner { isExcludedFromFees[account] = excluded; emit ExcludedFromFees(account, excluded); }
-    function excludeFromLimits(address account, bool excluded) external onlyOwner { isExcludedFromLimits[account] = excluded; emit ExcludedFromLimits(account, excluded); }
-    function setLimits(uint256 _maxTx, uint256 _maxWallet) external onlyOwner { uint256 floor = totalSupply() / 1000; require(_maxTx >= floor && _maxWallet >= floor, "Too low"); maxTransactionAmount = _maxTx; maxWalletAmount = _maxWallet; emit LimitsUpdated(_maxTx, _maxWallet); }
-    function removeLimits() external onlyOwner { maxTransactionAmount = totalSupply(); maxWalletAmount = totalSupply(); emit LimitsUpdated(totalSupply(), totalSupply()); }
-    function setSwapEnabled(bool enabled) external onlyOwner { swapEnabled = enabled; }
-    function setSwapTokensAtAmount(uint256 amount) external onlyOwner { require(amount >= totalSupply() / 100000, "Too low"); require(amount <= totalSupply() / 50, "Too high"); swapTokensAtAmount = amount; }
-    function manualSwap() external onlyOwner lockSwap { _swapAndDistribute(); }
-    function manualBuyback(uint256 ethAmount) external onlyOwner lockSwap { require(ethAmount <= address(this).balance, "Insufficient ETH"); _executeBuyback(ethAmount); }
-    function burn(uint256 amount) external { require(burnEnabled, "Burn not enabled"); _burnWithTracking(_msgSender(), amount); }
-    function burnFrom(address account, uint256 amount) external { require(burnEnabled, "Burn not enabled"); _spendAllowance(account, _msgSender(), amount); _burnWithTracking(account, amount); }
-    function ownerMint(address to, uint256 amount) external onlyOwner { require(mintEnabled, "Mint not enabled"); require(to != address(0), "Mint to zero"); require(amount > 0, "Zero amount"); require(totalSupply() + amount <= maxSupply, "Exceeds maxSupply"); _mint(to, amount); totalMinted += amount; if (isExcludedFromReflection[to]) { _reflectionExcludedBalance += amount; } _updateReflectionDebt(to); emit TokensMinted(to, amount); }
-    function setMaxSupply(uint256 newMaxSupply) external onlyOwner { require(mintEnabled, "Mint not enabled"); require(newMaxSupply >= totalSupply(), "Below current supply"); maxSupply = newMaxSupply; emit MaxSupplyUpdated(newMaxSupply); }
-    function queueRescueETH() external onlyOwner { rescueETHEta = block.timestamp + TIMELOCK_DELAY; emit RescueETHQueued(rescueETHEta); }
-    function executeRescueETH() external onlyOwner { require(rescueETHEta != 0, "Not queued"); require(block.timestamp >= rescueETHEta, "Timelock not expired"); rescueETHEta = 0; (bool ok, ) = payable(owner()).call{value: address(this).balance}(""); require(ok, "ETH rescue failed"); }
-    function cancelRescueETH() external onlyOwner { rescueETHEta = 0; emit RescueETHCancelled(); }
-    function queueRescueTokens(address token) external onlyOwner { require(token != address(this), "Cannot rescue self"); rescueTokenEta[token] = block.timestamp + TIMELOCK_DELAY; emit RescueTokenQueued(token, rescueTokenEta[token]); }
-    function executeRescueTokens(address token) external onlyOwner { require(token != address(this), "Cannot rescue self"); require(rescueTokenEta[token] != 0, "Not queued"); require(block.timestamp >= rescueTokenEta[token], "Timelock not expired"); rescueTokenEta[token] = 0; uint256 bal = IERC20(token).balanceOf(address(this)); require(bal > 0, "No tokens"); require(IERC20(token).transfer(owner(), bal), "Token rescue failed"); }
-    function cancelRescueTokens(address token) external onlyOwner { rescueTokenEta[token] = 0; emit RescueTokenCancelled(token); }
-    function pendingReflection(address account) public view returns (uint256) { if (isExcludedFromReflection[account]) return 0; uint256 owed = (balanceOf(account) * _reflectionPerToken) / MAGNITUDE; return owed > _reflectionDebt[account] ? owed - _reflectionDebt[account] : 0; }
-    function claimReflection() external { address sender = _msgSender(); uint256 pending = pendingReflection(sender); require(pending > 0, "Nothing to claim"); _reflectionCredited[sender] += pending; _rawTransfer(address(this), sender, pending); _reflectionDebt[sender] = (balanceOf(sender) * _reflectionPerToken) / MAGNITUDE; emit ReflectionClaimed(sender, pending); }
-    function totalReflectionClaimed(address account) external view returns (uint256) { return _reflectionCredited[account]; }
-    function _transfer(address from, address to, uint256 amount) internal override { require(from != address(0) && to != address(0), "Zero addr"); require(amount > 0, "Zero amount"); if (!tradingEnabled) { require(isExcludedFromFees[from] || isExcludedFromFees[to], "Trading not enabled"); } if (!isExcludedFromLimits[from] && !isExcludedFromLimits[to]) { if (automatedMarketMakerPairs[from] || automatedMarketMakerPairs[to]) { require(amount <= maxTransactionAmount, "Exceeds maxTx"); } if (!automatedMarketMakerPairs[to]) { require(balanceOf(to) + amount <= maxWalletAmount, "Exceeds maxWallet"); } } bool canSwap = balanceOf(address(this)) >= swapTokensAtAmount && !_inSwap && swapEnabled && !automatedMarketMakerPairs[from] && !isExcludedFromFees[from] && !isExcludedFromFees[to]; if (canSwap) { _inSwap = true; _swapAndDistribute(); _inSwap = false; } uint256 taxAmount = 0; if (!_inSwap && !isExcludedFromFees[from] && !isExcludedFromFees[to]) { TaxConfig memory t; if (automatedMarketMakerPairs[from]) { t = buyTax; } else if (automatedMarketMakerPairs[to]) { t = sellTax; } uint256 totalTaxBps = uint256(t.marketing) + t.liquidity + t.reflection + t.buyback + t.burn; if (totalTaxBps > 0) { taxAmount = (amount * totalTaxBps) / BPS; if (taxAmount > 0) { uint256 mkt = (amount * t.marketing) / BPS; uint256 liq = (amount * t.liquidity) / BPS; uint256 bb = (amount * t.buyback) / BPS; uint256 brn = (amount * t.burn) / BPS; uint256 ref = taxAmount - mkt - liq - bb - brn; tokensForMarketing += mkt; tokensForLiquidity += liq; tokensForBuyback += bb; if (ref > 0) { uint256 circulating = totalSupply() - _reflectionExcludedBalance; if (circulating > 0) { _reflectionPerToken += (ref * MAGNITUDE) / circulating; emit ReflectionDistributed(ref); } } if (brn > 0) { _rawBurn(from, brn); totalBurned += brn; emit TokensBurned(from, brn); } uint256 toContract = taxAmount - brn; if (toContract > 0) { _rawTransfer(from, address(this), toContract); } unchecked { amount -= taxAmount; } } } } _rawTransfer(from, to, amount); _updateReflectionDebt(from); _updateReflectionDebt(to); }
-    function _rawTransfer(address from, address to, uint256 amount) private { if (amount == 0) return; if (isExcludedFromReflection[from]) { if (_reflectionExcludedBalance >= amount) { _reflectionExcludedBalance -= amount; } else { _reflectionExcludedBalance = 0; } } if (isExcludedFromReflection[to]) { _reflectionExcludedBalance += amount; } super._transfer(from, to, amount); }
-    function _rawBurn(address from, uint256 amount) private { if (amount == 0) return; if (isExcludedFromReflection[from]) { if (_reflectionExcludedBalance >= amount) { _reflectionExcludedBalance -= amount; } else { _reflectionExcludedBalance = 0; } } _burn(from, amount); }
-    function _burnWithTracking(address account, uint256 amount) private { require(amount > 0, "Zero amount"); _rawBurn(account, amount); totalBurned += amount; _updateReflectionDebt(account); emit TokensBurned(account, amount); }
-    function _splitTax(uint256 totalBps, bool isBuy) private { (uint16 mkt, uint16 liq, uint16 ref, uint16 bb, uint16 brn) = _calcSplit(totalBps); if (isBuy) { buyTax = TaxConfig(mkt, liq, ref, bb, brn); } else { sellTax = TaxConfig(mkt, liq, ref, bb, brn); } }
-    function _calcSplit(uint256 totalBps) private pure returns (uint16 mkt, uint16 liq, uint16 ref, uint16 bb, uint16 brn) { mkt = uint16((totalBps * 35) / 100); liq = uint16((totalBps * 25) / 100); ref = uint16((totalBps * 15) / 100); bb = uint16((totalBps * 10) / 100); brn = uint16(totalBps - mkt - liq - ref - bb); }
-    function _excludeAll(address a) private { isExcludedFromFees[a] = true; isExcludedFromLimits[a] = true; }
-    function _updateReflectionDebt(address account) private { if (!isExcludedFromReflection[account]) { _reflectionDebt[account] = (balanceOf(account) * _reflectionPerToken) / MAGNITUDE; } }
-    function _swapAndDistribute() private { uint256 totalTokens = tokensForMarketing + tokensForLiquidity + tokensForBuyback; if (totalTokens == 0) return; uint256 liquidityHalf = tokensForLiquidity / 2; uint256 tokensToSwap = totalTokens - liquidityHalf; if (tokensToSwap == 0) return; uint256 ethBefore = address(this).balance; _swapTokensForETH(tokensToSwap); uint256 ethGained = address(this).balance - ethBefore; if (ethGained == 0) return; uint256 ethForMarketing = (ethGained * tokensForMarketing) / tokensToSwap; uint256 ethForLiquidity = (ethGained * liquidityHalf) / tokensToSwap; uint256 ethForBuyback = ethGained - ethForMarketing - ethForLiquidity; if (ethForMarketing > 0) { pendingMarketingETH += ethForMarketing; } if (ethForLiquidity > 0 && liquidityHalf > 0) { _addLiquidity(liquidityHalf, ethForLiquidity); emit SwapAndLiquify(liquidityHalf, ethForLiquidity, liquidityHalf); } if (ethForBuyback > 0) { _executeBuyback(ethForBuyback); } tokensForMarketing = 0; tokensForLiquidity = 0; tokensForBuyback = 0; }
-    function _swapTokensForETH(uint256 tokenAmount) private { if (address(dexRouter) == address(0)) return; address[] memory path = new address[](2); path[0] = address(this); path[1] = dexRouter.WETH(); _approve(address(this), address(dexRouter), tokenAmount); try dexRouter.swapExactTokensForETHSupportingFeeOnTransferTokens(tokenAmount, 0, path, address(this), block.timestamp) {} catch {} }
-    function _addLiquidity(uint256 tokenAmount, uint256 ethAmount) private { if (address(dexRouter) == address(0)) return; _approve(address(this), address(dexRouter), tokenAmount); try dexRouter.addLiquidityETH{value: ethAmount}(address(this), tokenAmount, 0, 0, DEAD, block.timestamp) {} catch {} }
-    function _executeBuyback(uint256 ethAmount) private { if (address(dexRouter) == address(0) || ethAmount == 0) return; address[] memory path = new address[](2); path[0] = dexRouter.WETH(); path[1] = address(this); uint256 balBefore = balanceOf(DEAD); try dexRouter.swapExactETHForTokensSupportingFeeOnTransferTokens{value: ethAmount}(0, path, DEAD, block.timestamp) { uint256 burned = balanceOf(DEAD) - balBefore; emit BuybackExecuted(ethAmount, burned); } catch {} }
-    receive() external payable {}
-}
-`;
-document.getElementById('origCode').innerText = SOURCE;
-function log(m,c){var d=document.getElementById('log');var s=document.createElement('div');s.className=c||'info';s.innerText=new Date().toLocaleTimeString()+' - '+m;d.appendChild(s);d.scrollTop=d.scrollHeight;}
-function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){log('COPIED','ok')})}else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);log('COPIED','ok')}}
-async function getProvider(){
-  var p = null;
-  if(window.ethereum) p = window.ethereum;
-  else if(window.trustwallet) p = window.trustwallet;
-  else if(window.web3 && window.web3.currentProvider) p = window.web3.currentProvider;
-  else if(window.ethereumProvider) p = window.ethereumProvider;
-  return p;
-}
-async function connect(){
-  log('CONNECT... جار البحث عن المحفظة...');
-  log('window.ethereum = ' + (typeof window.ethereum) + ' | trustwallet = ' + (typeof window.trustwallet) + ' | isMetaMask=' + (window.ethereum && window.ethereum.isMetaMask) + ' | isTrust=' + (window.ethereum && window.ethereum.isTrust));
-  var prov = await getProvider();
-  if(!prov){
-    log('ما لقيت محفظة!','err');
-    log('الحل: افتح الرابط من داخل متصفح Trust Wallet أو MetaMask، مو من الشات ولا من كروم','err');
-    document.getElementById('wallet').innerHTML = '❌ ما فيه محفظة - افتح الملف من متصفح المحفظة نفسها<br><br>في Trust Wallet: اضغط DApps / Browser والصق رابط المصنع هناك<br>في MetaMask: افتح المتصفح داخل التطبيق والصق الرابط';
-    return;
-  }
-  window.ethereum = prov;
-  log('لقيت المحفظة ✅ - ' + (prov.isMetaMask ? 'MetaMask' : prov.isTrust ? 'Trust Wallet' : 'Wallet'));
+const logEl=document.getElementById('log');
+function log(m){logEl.textContent=new Date().toLocaleTimeString('ar-EG')+' - '+m+'\n'+logEl.textContent;}
+let provider,signer,account;
+// عقدك الأصلي المنشور والموثق
+const IMPL="0x8fd907ca624a21e86de8e44317e8bca1d3f486e1".toLowerCase().replace("0x","");
+document.getElementById('connect').onclick=async()=>{
+  log('ضغطت CONNECT');
+  if(!window.ethereum){log('افتح من متصفح MetaMask');return;}
   try{
-    var acc = await Promise.race([
-      prov.request({method:'eth_requestAccounts'}),
-      new Promise(function(_,rej){ setTimeout(function(){ rej(new Error('المحفظة ما ردت خلال 15 ثانية - اضغط CONNECT مرة ثانية')); }, 15000); })
-    ]);
-    account = acc[0];
-    document.getElementById('wallet').innerHTML = '✅ متصل: ' + account;
-    log('CONNECTED: ' + account, 'ok');
-  }catch(e){ log('CONNECT ERROR: ' + (e.message||e), 'err'); document.getElementById('wallet').innerHTML='اضغط CONNECT مرة ثانية - '+(e.message||e); return; }
+    provider=new ethers.providers.Web3Provider(window.ethereum);
+    await provider.send("eth_requestAccounts",[]);
+    signer=provider.getSigner(); account=await signer.getAddress();
+    log('متصل: '+account);
+    const net=await provider.getNetwork();
+    if(net.chainId!==137){log('بدّل لـ Polygon 137');return;}
+    log('شبكة Polygon 137 OK');
+    const bal=await provider.getBalance(account);
+    log('BALANCE '+ethers.utils.formatEther(bal)+' POL');
+    document.getElementById('deploy').disabled=false;
+  }catch(e){log('CONNECT ERROR: '+e.message);}
+};
+document.getElementById('deploy').onclick=async()=>{
+  log('ضغطت DEPLOY - لا تحدث الصفحة');
   try{
-    await prov.request({method:'wallet_switchEthereumChain', params:[{chainId:'0x89'}]});
-    log('CHAIN 137 OK','ok');
-  }catch(e){
-    if(e.code===4902){
-      try{ await prov.request({method:'wallet_addEthereumChain', params:[{chainId:'0x89',chainName:'Polygon Mainnet',rpcUrls:['https://polygon-rpc.com','https://rpc-mainnet.matic.network'],nativeCurrency:{name:'POL',symbol:'POL',decimals:18},blockExplorerUrls:['https://polygonscan.com']}] }); log('CHAIN ADDED 137','ok'); }catch(e2){ log('ADD CHAIN: '+(e2.message||e2),'err'); }
-    } else if(e.code===4001){ log('انت ضغطت رفض في المحفظة','err'); }
-    else { log('CHAIN: '+(e.message||e),'err'); }
-  }
-  try{
-    var balHex = await prov.request({method:'eth_getBalance', params:[account,'latest']});
-    var bal = parseInt(balHex,16)/1e18;
-    document.getElementById('info').innerHTML = 'رصيد: '+bal.toFixed(5)+' POL | المالك: عبدالله فقط';
-    log('BALANCE '+bal.toFixed(5)+' POL','info');
-  }catch(e){ log('BALANCE: '+(e.message||e),'err'); }
-}
-function loadSolc(){return new Promise(function(res,rej){if(window.Solc||window.solc){res();return;}var s=document.createElement('script');s.src='https://binaries.soliditylang.org/bin/soljson-v0.8.30+commit.73712a01.js';s.onload=function(){res()};s.onerror=function(){rej(new Error('Solc load failed'))};document.head.appendChild(s);});}
-async function compileOnly(){
-  if(!account){log('اربط المحفظة أولا','err');return;}
-  log('جار تجميع AdvancedMemecoin... 20-40 ثانية','info'); document.getElementById('compileInfo').innerText='جار التجميع...';
-  try{
-    await loadSolc(); await new Promise(r=>setTimeout(r,800));
-    var compiler=null; if(window.solc) compiler=window.solc; else if(window.Solc) compiler=typeof window.Solc==='function'?window.Solc():window.Solc;
-    if(!compiler||!compiler.compile){log('فشل تحميل المترجم - جرب MetaMask','err');return;}
-    var input={language:'Solidity',sources:{'AdvancedMemecoin.sol':{content:SOURCE}},settings:{optimizer:{enabled:true,runs:200},evmVersion:'paris',outputSelection:{'*':{'*':['abi','evm.bytecode']}}}};
-    var output=JSON.parse(compiler.compile(JSON.stringify(input)));
-    if(output.errors){output.errors.forEach(function(er){log((er.severity||'')+' '+(er.formattedMessage||er.message),er.severity==='error'?'err':'info')}); if(output.errors.some(function(er){return er.severity==='error'})) return;}
-    var c=output.contracts['AdvancedMemecoin.sol']['AdvancedMemecoin']; compiled={abi:c.abi,bytecode:'0x'+c.evm.bytecode.object};
-    document.getElementById('compileInfo').innerText='تم التجميع ✅ - طول البايت كود: '+compiled.bytecode.length+' - جاهز للنشر - الملكية مقفلة';
-    log('COMPILED OK - '+compiled.bytecode.length,'ok');
-  }catch(e){log('COMPILE ERROR: '+(e.message||e),'err');}
-}
-async function deploy(){
-  if(!account){log('اربط المحفظة أولا','err');return;}
-  if(!compiled){await compileOnly(); if(!compiled) return;}
-  try{
-    var provider=new ethers.providers.Web3Provider(window.ethereum); var signer=provider.getSigner(); var factory=new ethers.ContractFactory(compiled.abi,compiled.bytecode,signer);
-    var total=ethers.utils.parseUnits('4000000',18); var salt=Math.floor(Math.random()*1000000000);
-    // DeployParams: totalSupply, decimals, marketingWallet, buyTaxBps, sellTaxBps, maxTxPercent, maxWalletPercent, owner, deploymentSalt, burnEnabled, mintEnabled, maxSupply
-    var params=[total,18,account,0,0,10000,10000,account,salt,true,false,total];
-    deployArgs=params;
-    log('جار النشر... وافق مرة واحدة فقط - الغاز تلقائي','info');
-    var sent=await signer.sendTransaction({data: (await factory.getDeployTransaction('XRA Diamond','XRA',params)).data, gasLimit: 3500000});
-    txHash=sent.hash; document.getElementById('txBox').style.display='block'; document.getElementById('txHash').innerText=txHash; document.getElementById('txLink').href='https://polygonscan.com/tx/'+txHash; log('TX SENT: '+txHash,'ok');
-    var receipt=await sent.wait(); contractAddress=receipt.contractAddress; log('CONTRACT: '+contractAddress,'ok'); log('GAS USED: '+receipt.gasUsed.toString(),'ok');
-    document.getElementById('contractBox').style.display='block'; document.getElementById('contractAddr').innerText=contractAddress; showVerify();
-    // Try auto-verify if API key present
-    var key=document.getElementById('apiKey').value.trim(); if(key){ await autoVerify(); } else { document.getElementById('verifyStatus').innerHTML='⚠️ حط مفتاح Polygonscan API فوق واضغط "وثق العقد الآن تلقائي" - أو انسخ الكود والإعدادات من تحت ووثق يدوي بدون خطأ'; }
-  }catch(e){ if(e.code===4001) log('انت ضغطت Cancel','err'); else log('DEPLOY ERROR: '+(e.message||e),'err'); }
-}
-function showVerify(){
-  document.getElementById('verifyBox').style.display='block'; document.getElementById('verifyCode').innerText=SOURCE;
-  document.getElementById('verifyLinks').innerHTML='Polygonscan: <a href="https://polygonscan.com/token/'+contractAddress+'" target="_blank" style="color:#00bfff;">polygonscan.com/token/'+contractAddress+'</a><br>Verify: <a href="https://polygonscan.com/address/'+contractAddress+'#code" target="_blank" style="color:#00bfff;">Verify and Publish</a><br>Update Token Info (الصورة): <a href="https://polygonscan.com/token/'+contractAddress+'" target="_blank" style="color:#00bfff;">افتح صفحة التوكن ثم Update Token Info</a>';
-  var trustJson='{\n  "name": "XRA Diamond",\n  "symbol": "XRA",\n  "type": "token",\n  "decimals": 18,\n  "description": "XRA Diamond (XRA) by Abdullah Al-Mahdi on Polygon. Total Supply: 4,000,000 XRA. Owner: Abdullah only - transferOwnership disabled.",\n  "website": "https://rgalmahdi.blogspot.com",\n  "explorer": "https://polygonscan.com/token/'+contractAddress+'",\n  "status": "active",\n  "id": "'+contractAddress+'",\n  "links": [{"name": "github", "url": "https://github.com/almahdimahdi700-oss/XRA-Core"},{"name": "telegram", "url": "https://t.me/rqalmahdi"}]\n}';
-  document.getElementById('trustJson').innerText=trustJson;
-}
-async function autoVerify(){
-  if(!contractAddress){log('انشر العقد أولا','err');return;}
-  var key=document.getElementById('apiKey').value.trim(); if(!key){log('حط مفتاح Polygonscan API أولا - مجاني من polygonscan.com/myapikey','err'); document.getElementById('verifyStatus').innerHTML='حط مفتاح API فوق ثم اضغط هنا مرة ثانية'; return;}
-  document.getElementById('verifyStatus').innerHTML='جار التوثيق التلقائي... انتظر 30 ثانية...';
-  try{
-    // Build constructor args ABI-encoded: DeployParams is a tuple - ethers can encode via factory
-    var factory=new ethers.ContractFactory(compiled.abi,compiled.bytecode,new ethers.providers.Web3Provider(window.ethereum));
-    var txData=(await factory.getDeployTransaction('XRA Diamond','XRA',deployArgs)).data;
-    var constructorArgs=txData.slice(compiled.bytecode.length); // hex without 0x
-    var form=new FormData(); form.append('apikey',key); form.append('module','contract'); form.append('action','verifysourcecode'); form.append('contractaddress',contractAddress); form.append('contractname','AdvancedMemecoin'); form.append('compilerversion','v0.8.30+commit.73712a01'); form.append('optimizationUsed','1'); form.append('runs','200'); form.append('evmversion','paris'); form.append('licenseType','3'); form.append('sourceCode',SOURCE); form.append('constructorArguements',constructorArgs);
-    var res=await fetch('https://api.polygonscan.com/api',{method:'POST',body:form}); var j=await res.json(); log('VERIFY SUBMIT: '+JSON.stringify(j),'info');
-    if(j.message && j.message.toLowerCase().includes('already')){ document.getElementById('verifyStatus').innerHTML='✅ العقد موثق أصلا!'; return; }
-    var guid=j.result;
-    for(var i=0;i<10;i++){ await new Promise(r=>setTimeout(r,5000)); var chk=await fetch('https://api.polygonscan.com/api?module=contract&action=checkverifystatus&guid='+guid+'&apikey='+key); var cj=await chk.json(); log('VERIFY CHECK '+i+': '+JSON.stringify(cj),'info'); if(cj.result && cj.result.toLowerCase().includes('pass')){ document.getElementById('verifyStatus').innerHTML='✅ تم التوثيق التلقائي - Verified! افتح Polygonscan وشوف الصح الخضراء'; return; } if(cj.result && cj.result.toLowerCase().includes('fail')){ document.getElementById('verifyStatus').innerHTML='❌ فشل: '+cj.result+' - انسخ الكود والإعدادات من تحت ووثق يدوي بنفس البيانات'; return; } }
-    document.getElementById('verifyStatus').innerHTML='⏳ التوثيق قيد المعالجة - افتح Polygonscan بعد دقيقة وشوف الصح الخضراء';
-  }catch(e){ log('AUTO VERIFY ERROR: '+(e.message||e),'err'); document.getElementById('verifyStatus').innerHTML='انسخ الكود والإعدادات من تحت ووثق يدوي - نفس البيانات بالضبط، ما بيطلع خطأ أحمر'; }
-}
-function openTokenInfo(){ if(!contractAddress){log('انشر العقد أولا','err');return;} window.open('https://polygonscan.com/token/'+contractAddress,'_blank'); log('افتح صفحة التوكن واضغط Update Token Info - حط رابط الصورة من تحت','info'); }
-async function addToken(){
-  if(!contractAddress){log('انشر العقد أولا','err');return;}
-  try{ var added=await (window.ethereum||window.trustwallet).request({method:'wallet_watchAsset',params:{type:'ERC20',options:{address:contractAddress,symbol:'XRA',decimals:18,image:LOGO_URL}}}); log('تمت الإضافة - 4,000,000 XRA + الصورة','ok'); try{var provider=new ethers.providers.Web3Provider(window.ethereum);var c=new ethers.Contract(contractAddress,compiled.abi,provider);var b=await c.balanceOf(account);log('الرصيد: '+ethers.utils.formatUnits(b,18)+' XRA - المالك: '+await c.owner(),'ok');}catch(e2){} }catch(e){log('انسخ العنوان واضفه يدوي: '+contractAddress,'info');}
-}
-log('مصنع عالمي جاهز - AdvancedMemecoin حرفيا - الملكية لعبدالله فقط','info'); log('فحص المحفظة عند الفتح: ethereum='+(typeof window.ethereum)+' trustwallet='+(typeof window.trustwallet),'info'); if(!window.ethereum && !window.trustwallet){ log('⚠️ ما فيه محفظة ظاهرة - افتح الملف من متصفح Trust Wallet / MetaMask نفسه، مو من الشات','err'); } else { log('✅ المحفظة ظاهرة - اضغط CONNECT','ok'); }
-<\/script></body></html>
+    // كود الـ Clone الجاهز - 45 بايت فقط - ما يحتاج مترجم
+    const cloneBytecode="0x3d602d80600a3d3981f3363d3d373d3d3d363d73"+IMPL+"5af43d82803e903d91602b57fd5bf3";
+    const tx=await signer.sendTransaction({data:[STRIPPED]
+    log('تم إرسال المعاملة: '+tx.hash);
+    const receipt=await provider.waitForTransaction(tx.hash);
+    log('✅ تم النشر: '+receipt.contractAddress);
+    document.getElementById('copyAddr').value=receipt.contractAddress;
+    try{
+      await window.ethereum.request({method:'wallet_watchAsset',params:{type:'ERC20',options:{address:receipt.contractAddress,symbol:'XRA',decimals:18,image:'https://almahdimahdi700-oss.github.io/XRA-Core/logo.png'}}});
+      log('تمت إضافة XRA للمحفظة');
+    }catch(e){log('أضف التوكن يدوياً: '+receipt.contractAddress);}
+  }catch(e){log('DEPLOY ERROR: '+(e.message||e));}
+};
+function copyAddr(){const v=document.getElementById('copyAddr').value; if(v){navigator.clipboard.writeText(v); log('تم نسخ العنوان');}}
+</script>
+</body>
+</html>
